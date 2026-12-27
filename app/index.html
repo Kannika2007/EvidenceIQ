@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvidenceIQ | Enterprise Intelligence</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #202b40;
+}
+
+.sidebar {
+    width: 235px;
+    height: 100vh;
+    background: #17243b;
+    color: white;
+    position: fixed;
+    padding: 28px 18px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #53b8e8;
+}
+
+.sidebar p {
+    color: #9daec6;
+    font-size: 12px;
+    margin: 25px 10px 12px;
+}
+
+.nav {
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    color: #dce5f3;
+}
+
+.nav.active, .nav:hover {
+    background: #2c4568;
+    color: white;
+}
+
+.main {
+    margin-left: 235px;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.header p {
+    color: #7c8799;
+    margin-top: 7px;
+}
+
+.status {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #17243b0c;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #77849a;
+    margin-bottom: 15px;
+}
+
+.value {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px #17243b0c;
+}
+
+.section h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.department {
+    margin-bottom: 20px;
+}
+
+.department-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.bar {
+    height: 10px;
+    background: #e8edf5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #3987e8;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    outline: none;
+    font-size: 14px;
+}
+
+button {
+    background: #246bd4;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1754ad;
+}
+
+.result {
+    margin-top: 18px;
+    padding: 15px;
+    background: #f1f6ff;
+    border-radius: 8px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sql-code {
+    background: #17243b;
+    color: #a9e6ff;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.sql-heading {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.sql-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.sql-table th, .sql-table td {
+    padding: 12px;
+    border: 1px solid #e1e6ef;
+    text-align: left;
+}
+
+.sql-table th {
+    background: #edf3fc;
+}
+
+/* HYBRID AI RESPONSE */
+
+.hybrid-result {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.answer-card {
+    background: #ffffff;
+    border: 1px solid #e1e8f2;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.answer-card h3 {
+    font-size: 15px;
+    color: #263b59;
+    margin-bottom: 12px;
+}
+
+.answer-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1768c4;
+    margin-bottom: 6px;
+}
+
+.answer-description {
+    color: #59677c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.source-tag {
+    display: inline-block;
+    background: #eaf5ee;
+    color: #187344;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.loading-text {
+    color: #246bd4;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Evidence<span>IQ</span></div>
+
+    <p>MAIN MENU</p>
+    <div class="nav active"
+         onclick="goToSection('dashboard')">▦ Dashboard</div>
+
+    <div class="nav"
+         onclick="goToSection('analytics')">◈ Analytics</div>
+
+    <div class="nav"
+         onclick="goToSection('ai')">✧ AI Assistant</div>
+
+    <div class="nav"
+         onclick="goToSection('policy')">▤ Policy Intelligence</div>
+
+    <div class="nav"
+         onclick="goToSection('sql')">⌘ SQL Intelligence</div>
+         <div class="nav"
+     onclick="goToSection('compliance')">
+    Compliance Intelligence
+</div>
+
+    <p>SYSTEM</p>
+    <div class="nav">⚙ Settings</div>
+</aside>
+
+<main class="main" id="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Enterprise Dashboard</h1>
+            <p>Welcome to EvidenceIQ Intelligence Platform</p>
+        </div>
+        <div class="status">● Backend Connected</div>
+    </header>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Sales</h3>
+            <div class="value" id="totalSales">Loading...</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <div class="value" id="totalOrders">Loading...</div>
+        </div>
+
+        <div class="card">
+            <h3>Top Department</h3>
+            <div class="value" id="topDepartment">Loading...</div>
+        </div>
+    </div>
+
+    <section class="section" id="analytics">
+        <h2>Department Sales Analytics</h2>
+        <div id="departmentData">Loading analytics...</div>
+    </section>
+
+    <section class="section" id="ai">
+        <h2>✧ AI Business Assistant</h2>
+        <p style="color:#77849a;margin-bottom:18px">
+            Ask questions about your business data.
+        </p>
+
+        <input id="businessQuestion"
+        placeholder="Example: Which department has highest sales?">
+
+        <button onclick="askBusiness()">Ask EvidenceIQ</button>
+
+        <div class="result" id="businessResult">
+            Your AI answer will appear here.
+        </div>
+    </section>
+
+    <section class="section" id="policy">
+        <h2>▤ Policy Intelligence</h2>
+        <p style="color:#77849a;margin-bottom:18px">
+            Ask questions about company policies and guidelines.
+        </p>
+
+        <input id="policyQuestion"
+        placeholder="Example: Who approves refunds above 10000?">
+
+        <button onclick="askPolicy()">Search Policy</button>
+
+        <div class="result" id="policyResult">
+            Your policy answer will appear here.
+        </div>
+    </section>
+
+    <!-- NEW SQL INTELLIGENCE SECTION -->
+
+    <section class="section" id="sql">
+        <h2>⌘ SQL Intelligence</h2>
+
+        <p style="color:#77849a;margin-bottom:18px">
+            Convert natural language questions into SQL queries
+            and retrieve business database results.
+        </p>
+
+        <input
+            id="sqlQuestion"
+            placeholder="Example: Show total sales for each department"
+        >
+
+        <button onclick="askSQL()">Generate SQL & Execute</button>
+
+        <div class="result" id="sqlResult">
+            Your SQL results will appear here.
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+function goToSection(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+async function loadAnalytics() {
+    try {
+        const response = await fetch('/analytics');
+
+        if (!response.ok) throw new Error('Analytics API failed');
+
+        const data = await response.json();
+        const records = data.analytics;
+
+        const totalSales = records.reduce(
+            (sum, item) => sum + Number(item.total_sales), 0
+        );
+
+        const totalOrders = records.reduce(
+            (sum, item) => sum + Number(item.total_orders), 0
+        );
+
+        const top = [...records].sort(
+            (a, b) => Number(b.total_sales) - Number(a.total_sales)
+        )[0];
+
+        document.getElementById('totalSales').textContent =
+            '₹' + totalSales.toLocaleString('en-IN');
+
+        document.getElementById('totalOrders').textContent =
+            totalOrders;
+
+        document.getElementById('topDepartment').textContent =
+            top.department;
+
+        document.getElementById('departmentData').innerHTML =
+            records.map(item => `
+                <div class="department">
+                    <div class="department-info">
+                        <strong>${escapeHTML(item.department)}</strong>
+                        <span>₹${Number(item.total_sales).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div class="bar">
+                        <div class="fill"
+                        style="width:${Number(item.total_sales) / totalSales * 100}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+    } catch (error) {
+        document.getElementById('departmentData').textContent =
+            'Could not load analytics. Check backend connection.';
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+async function askBusiness() {
+    const question = document.getElementById('businessQuestion').value.trim();
+    const result = document.getElementById('businessResult');
+
+    if (!question) {
+        result.textContent = 'Please enter a question.';
+        return;
+    }
+
+    result.innerHTML = '<p class="loading-text">EvidenceIQ is analyzing your question...</p>';
+
+    try {
+        const response = await fetch(
+            '/hybrid-ask?question=' + encodeURIComponent(question)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || 'Hybrid API failed');
+        }
+
+        result.innerHTML = '';
+        if (data.route === 'SQL + Verified Policy + Rules Engine') {
+    result.className = 'hybrid-result';
+    renderCompliance(data, result);
+    return;
+}
+        if (data.route === 'unclear') {
+            result.textContent = data.message;
+            return;
+        }
+
+        if (data.route === 'SQL + RAG') {
+            const businessCard = document.createElement('div');
+            businessCard.className = 'answer-card';
+
+            const businessTitle = document.createElement('h3');
+            businessTitle.textContent = 'Business Intelligence';
+
+            businessCard.appendChild(businessTitle);
+
+            if (data.business_results && data.business_results.length > 0) {
+                const table = document.createElement('table');
+                table.className = 'sql-table';
+
+                const columns = Object.keys(data.business_results[0]);
+
+                const thead = document.createElement('thead');
+                const headerRow = document.createElement('tr');
+
+                columns.forEach(column => {
+                    const th = document.createElement('th');
+                    th.textContent = column;
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+
+                const tbody = document.createElement('tbody');
+
+                data.business_results.forEach(record => {
+                    const row = document.createElement('tr');
+
+                    columns.forEach(column => {
+                        const td = document.createElement('td');
+                        td.textContent = String(record[column] ?? 'NULL');
+                        row.appendChild(td);
+                    });
+
+                    tbody.appendChild(row);
+                });
+
+                table.appendChild(tbody);
+                businessCard.appendChild(table);
+            } else {
+                const empty = document.createElement('p');
+                empty.textContent = 'No business records found.';
+                businessCard.appendChild(empty);
+            }
+
+            const sqlHeading = document.createElement('div');
+            sqlHeading.className = 'sql-heading';
+            sqlHeading.textContent = 'Generated SQL';
+
+            const sqlCode = document.createElement('pre');
+            sqlCode.className = 'sql-code';
+            sqlCode.textContent = data.generated_sql;
+
+            businessCard.appendChild(sqlHeading);
+            businessCard.appendChild(sqlCode);
+
+            const policyCard = document.createElement('div');
+            policyCard.className = 'answer-card';
+
+            const policyTitle = document.createElement('h3');
+            policyTitle.textContent = 'Policy Intelligence';
+
+            const policyText = document.createElement('p');
+            policyText.className = 'answer-description';
+            policyText.textContent = data.policy_answer;
+
+            policyCard.appendChild(policyTitle);
+            policyCard.appendChild(policyText);
+
+            const source = document.createElement('span');
+            source.className = 'source-tag';
+            source.textContent = 'Source: ' + (data.sources || []).join(', ');
+
+            policyCard.appendChild(source);
+
+            result.className = 'result hybrid-result';
+            result.appendChild(businessCard);
+            result.appendChild(policyCard);
+
+        } else {
+            result.textContent = JSON.stringify(data, null, 2);
+        }
+
+    } catch (error) {
+        result.textContent = 'Error: ' + error.message;
+    }
+}
+
+async function askPolicy() {
+    const question = document.getElementById('policyQuestion').value.trim();
+    const result = document.getElementById('policyResult');
+
+    if (!question) {
+        result.textContent = 'Please enter a policy question.';
+        return;
+    }
+
+    result.textContent = 'Searching policy documents...';
+
+    try {
+        const response = await fetch(
+            '/policy-answer?question=' + encodeURIComponent(question)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.detail || 'Policy API failed');
+
+        result.textContent =
+            'Answer: ' + data.answer +
+            '\nSources: ' + data.sources.join(', ');
+
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+
+// NEW SQL FUNCTION
+
+async function askSQL() {
+    const question = document.getElementById('sqlQuestion').value.trim();
+    const result = document.getElementById('sqlResult');
+
+    if (!question) {
+        result.textContent = 'Please enter a SQL question.';
+        return;
+    }
+
+    result.textContent = 'Generating and validating SQL...';
+
+    try {
+        const response = await fetch(
+            '/text-to-sql?question=' + encodeURIComponent(question)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            result.textContent =
+                'Request rejected: ' + (data.detail || 'SQL request failed.');
+            return;
+        }
+
+        result.innerHTML = '';
+
+        const sqlHeading = document.createElement('div');
+        sqlHeading.className = 'sql-heading';
+        sqlHeading.textContent = 'Generated SQL';
+
+        const sqlCode = document.createElement('pre');
+        sqlCode.className = 'sql-code';
+        sqlCode.textContent = data.generated_sql;
+
+        const resultHeading = document.createElement('div');
+        resultHeading.className = 'sql-heading';
+        resultHeading.textContent = 'Database Results';
+
+        result.appendChild(sqlHeading);
+        result.appendChild(sqlCode);
+        result.appendChild(resultHeading);
+
+        if (!data.results || data.results.length === 0) {
+            const empty = document.createElement('p');
+            empty.textContent = 'No records found.';
+            result.appendChild(empty);
+            return;
+        }
+
+        const table = document.createElement('table');
+        table.className = 'sql-table';
+
+        const columns = Object.keys(data.results[0]);
+
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+
+        columns.forEach(column => {
+            const th = document.createElement('th');
+            th.textContent = column;
+            headerRow.appendChild(th);
+        });
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+
+        data.results.forEach(record => {
+            const row = document.createElement('tr');
+
+            columns.forEach(column => {
+                const td = document.createElement('td');
+                const value = record[column];
+
+                td.textContent =
+                    value === null ? 'NULL' : String(value);
+
+                row.appendChild(td);
+            });
+
+            tbody.appendChild(row);
+        });
+
+        table.appendChild(tbody);
+        result.appendChild(table);
+
+    } catch (error) {
+        result.textContent =
+            'Unable to execute SQL request. Check backend connection.';
+    }
+}
+async function runCompliance() {
+    const result = document.getElementById('complianceResult');
+
+    result.textContent = 'Verifying policy and refund records...';
+
+    try {
+        const response = await fetch('/compliance-check');
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || 'Compliance check failed');
+        }
+
+        renderCompliance(data, result);
+
+    } catch (error) {
+        result.textContent = 'Error: ' + error.message;
+    }
+}
+
+
+function renderCompliance(data, result) {
+
+    if (!data.summary || !data.policy_evidence?.verified) {
+        result.textContent =
+            'Insufficient evidence: ' +
+            (data.reason || 'Compliance could not be verified.');
+        return;
+    }
+
+    const s = data.summary;
+    const p = data.policy_evidence;
+
+    const rows = (data.results || []).map(item => {
+
+        const color =
+            item.status === 'VIOLATION' ? '#dc2626' :
+            item.status === 'COMPLIANT' ? '#15803d' :
+            '#b45309';
+
+        const approval =
+            item.manager_approved === true ? 'Approved' :
+            item.manager_approved === false ? 'Not approved' :
+            'Unknown';
+
+        return `
+            <tr>
+                <td>#${escapeHTML(item.refund_id)}</td>
+                <td>Rs. ${Number(item.amount).toLocaleString('en-IN')}</td>
+                <td>${approval}</td>
+                <td style="color:${color};font-weight:bold">
+                    ${escapeHTML(item.status)}
+                </td>
+                <td>${escapeHTML(item.reason)}</td>
+            </tr>
+        `;
+
+    }).join('');
+
+    const ragEvidence = (data.rag_evidence || []).map(item => `
+        <div class="answer-card">
+            <h3>Retrieved RAG Evidence</h3>
+
+            <p class="answer-description">
+                ${escapeHTML(item.text)}
+            </p>
+
+            <span class="source-tag">
+                ${escapeHTML(item.source)} |
+                Chunk ${escapeHTML(item.chunk)}
+            </span>
+        </div>
+    `).join('');
+
+    result.innerHTML = `
+        <div class="answer-card">
+            <h3>Compliance Assessment - Rule R003</h3>
+            <p class="answer-description">
+                SQL + Verified Policy + RAG + Rules Engine
+            </p>
+        </div>
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+            gap:12px;
+        ">
+
+            <div class="answer-card">
+                <h3>Total Refunds</h3>
+                <div class="answer-value">
+                    ${escapeHTML(s.total_refunds)}
+                </div>
+            </div>
+
+            <div class="answer-card">
+                <h3>Compliant</h3>
+                <div class="answer-value" style="color:#15803d">
+                    ${escapeHTML(s.compliant)}
+                </div>
+            </div>
+
+            <div class="answer-card">
+                <h3>Violations</h3>
+                <div class="answer-value" style="color:#dc2626">
+                    ${escapeHTML(s.violations)}
+                </div>
+            </div>
+
+            <div class="answer-card">
+                <h3>Insufficient Evidence</h3>
+                <div class="answer-value" style="color:#b45309">
+                    ${escapeHTML(s.insufficient_evidence)}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="answer-card">
+            <h3 style="color:#15803d">
+                Verified Policy Evidence
+            </h3>
+
+            <p class="answer-description">
+                ${escapeHTML(p.exact_text)}
+            </p>
+
+            <span class="source-tag">
+                ${escapeHTML(p.source)} |
+                Rule ${escapeHTML(p.rule_id)} |
+                Clause ${escapeHTML(p.clause)} |
+                Line ${escapeHTML(p.line_number)}
+            </span>
+        </div>
+
+        <div class="answer-card">
+            <h3>Refund Compliance Results</h3>
+
+            <div style="overflow-x:auto">
+                <table class="sql-table">
+                    <thead>
+                        <tr>
+                            <th>Refund ID</th>
+                            <th>Amount</th>
+                            <th>Approval</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        </div>
+
+        ${ragEvidence}
+
+        <div class="answer-card">
+            <h3>Evidence Audit Trail</h3>
+
+            <details>
+                <summary style="cursor:pointer">
+                    View Executed SQL
+                </summary>
+
+                <pre class="sql-code">${escapeHTML(data.generated_sql || '')}</pre>
+            </details>
+
+            <details style="margin-top:15px">
+                <summary style="cursor:pointer">
+                    View Document SHA-256 Fingerprint
+                </summary>
+
+                <pre class="sql-code">${escapeHTML(p.document_hash)}</pre>
+            </details>
+        </div>
+    `;
+}
+
+loadAnalytics();
+
+</script>
+
+</body>
+</html>
