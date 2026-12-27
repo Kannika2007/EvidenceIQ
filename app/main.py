@@ -1,4 +1,4 @@
-
+﻿
 import os
 import pymysql
 from fastapi.responses import FileResponse
@@ -31,6 +31,7 @@ app = FastAPI(
 def get_db_connection():
     return pymysql.connect(
         host=os.getenv("DB_HOST"),
+        port=int(os.getenv('DB_PORT', '3306')),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
@@ -60,6 +61,7 @@ def get_sales():
 def analytics():
     connection = pymysql.connect(
         host=os.getenv("DB_HOST"),
+        port=int(os.getenv('DB_PORT', '3306')),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
@@ -89,6 +91,7 @@ def analytics():
 def ask_question(question: str):
     connection = pymysql.connect(
         host=os.getenv("DB_HOST"),
+        port=int(os.getenv('DB_PORT', '3306')),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
@@ -423,3 +426,10 @@ def compliance_check():
     finally:
         if connection:
             connection.close()
+@app.on_event("startup")
+def initialize_policy_index():
+    from app.rag import index_policy
+    chunks = index_policy()
+    print(f"Policy index initialized: {chunks} chunks")
+
+

@@ -1,8 +1,7 @@
-import os
+﻿import os
 from dotenv import load_dotenv
 from google import genai
 from pathlib import Path
-from app.rag import search_policy
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 load_dotenv()
 
